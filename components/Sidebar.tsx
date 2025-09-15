@@ -31,7 +31,9 @@ export function Sidebar() {
   const getSessionTitle = (session: ChatSession) => {
     if (session.messages.length > 0) {
       const firstMessage = session.messages.find(m => m.role === 'user');
-      return firstMessage?.content.slice(0, 50) + (firstMessage?.content.length > 50 ? '...' : '') || 'New Chat';
+      return firstMessage?.content
+        ? firstMessage.content.slice(0, 50) + (firstMessage.content.length > 50 ? '...' : '')
+        : 'New Chat';
     }
     return 'New Chat';
   };
